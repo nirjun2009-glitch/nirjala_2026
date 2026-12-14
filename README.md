@@ -13,7 +13,7 @@ Single-vehicle ROS 2 Humble autonomous racing pipeline for **Track 5 (`Track5_F1
 
 | Evaluation | Laps Completed | Recorded Lap Times (s) | Best Lap | Safety / Accuracy | Artifacts |
 |---|---:|---|---:|---|---|
-| **Test 1 — 10-Lap Stability** | **10 / 10** | `28.450`, `28.300`, `28.300`, `28.500`, `28.500`, `28.200`, `28.300`, `28.300`, **`28.150`**, `28.250` | **`28.150 s`** | **0 collisions** (`0.177 m` min clearance, `0.106 m` RMS CTE) | [`results/test1_10laps_run.log`](results/test1_10laps_run.log) · [`videos/04_test1_10laps_stability.mp4`](videos/04_test1_10laps_stability.mp4) · [`rosbags/track5_test1_10laps_20261215_015528/`](rosbags/track5_test1_10laps_20261215_015528/) |
+| **Test 1 — 10-Lap Stability** | **10 / 10** | `28.450`, `28.300`, `28.300`, `28.500`, `28.500`, `28.200`, `28.300`, `28.300`, **`28.150`**, `28.250` | **`28.150 s`** | **0 collisions** (`0.177 m` min clearance, `0.106 m` RMS CTE) | [`results/test1_10laps_run.log`](results/test1_10laps_run.log) · [`videos/06_screencast_1car_10laps_hud.mp4`](videos/06_screencast_1car_10laps_hud.mp4) · [`rosbags/track5_test1_10laps_20261215_015528/`](rosbags/track5_test1_10laps_20261215_015528/) |
 | **Test 2 — Fastest Lap** | **5 / 5** | `21.250`, **`20.900`**, `20.950`, `20.950`, `21.000` | **`20.900 s`** | **0 collisions** (`0.138 m` min clearance, `0.126 m` RMS CTE) | [`results/test2_fastest_lap_run.log`](results/test2_fastest_lap_run.log) · [`videos/05_test2_fastest_lap.mp4`](videos/05_test2_fastest_lap.mp4) · [`rosbags/track5_test2_fastest_lap_20261214_234545/`](rosbags/track5_test2_fastest_lap_20261214_234545/) |
 
 ---
@@ -23,8 +23,9 @@ Single-vehicle ROS 2 Humble autonomous racing pipeline for **Track 5 (`Track5_F1
 1. [`videos/01_mapping.mp4`](videos/01_mapping.mp4) — Progressive LiDAR occupancy mapping of Track 5 (`0.05 m/px`)
 2. [`videos/02_path_planning.mp4`](videos/02_path_planning.mp4) — Euclidean distance transform wall-clearance field and Dijkstra centerline extraction
 3. [`videos/03_path_smoothing.mp4`](videos/03_path_smoothing.mp4) — Douglas-Peucker + PCHIP spline smoothing vs raw discrete path
-4. [`videos/04_test1_10laps_stability.mp4`](videos/04_test1_10laps_stability.mp4) — Full 10-lap stability telemetry (`28.150 s` best, 0 collisions)
+4. [`videos/04_test1_10laps_stability.mp4`](videos/04_test1_10laps_stability.mp4) — Full 10-lap stability telemetry plot replay (`28.150 s` best, 0 collisions)
 5. [`videos/05_test2_fastest_lap.mp4`](videos/05_test2_fastest_lap.mp4) — Speed, steering, throttle, and fastest-lap replay (`20.900 s`)
+6. [`videos/06_screencast_1car_10laps_hud.mp4`](videos/06_screencast_1car_10laps_hud.mp4) — Full 10-lap live AutoDRIVE Simulator screen recording (cropped cleanly to simulator viewport) with synced live speed (`m/s`), all 10 lap times, and fastest lap (`28.150 s`) HUD
 
 ---
 
@@ -52,6 +53,7 @@ Single-vehicle ROS 2 Humble autonomous racing pipeline for **Track 5 (`Track5_F1
 │   └── track5_test2_fastest_lap_20261214_234545/ # 11.7 MiB, 118.7 s, 20,223 msgs
 ├── scripts/
 │   ├── install_unity_hub.sh
+│   ├── overlay_1car_screencast_hud.py
 │   ├── render_1car_10laps_video.py
 │   ├── render_videos.py
 │   └── run_pid_test.sh
@@ -60,7 +62,7 @@ Single-vehicle ROS 2 Humble autonomous racing pipeline for **Track 5 (`Track5_F1
 │   └── slam_explorer.py                   # Follow-the-Gap + Disparity Extender mapping driver
 ├── unity_setup/
 │   └── SetupTrack5.cs                     # Unity Editor scene setup for Track5_F1Tenth
-├── videos/                                # All 5 demonstration MP4 videos
+├── videos/                                # All 6 demonstration MP4 videos (incl. live simulator screencast)
 └── waypoints/
     ├── raw_path.csv                       # 676 Dijkstra waypoints
     └── smoothed_path.csv                  # 386 PCHIP waypoints (closed to 398 points at runtime)
