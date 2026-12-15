@@ -6,7 +6,7 @@ Single-vehicle ROS 2 Humble autonomous racing pipeline for **Track 5 (`Track5_F1
 - **Path Smoothing** (Douglas-Peucker simplification + $C^1$ PCHIP spline + clearance refinement)
 - **Closed-Loop Control** (Pure Pursuit + Smith command-history delay prediction + feedforward speed PID)
 - **Verified Evidence** (10-lap collision-free stability run, sub-21 s fastest-lap run, videos, and ROSBags)
-
+Youtube video link[https://youtu.be/C8lhlDAX_Gs]
 ---
 
 ## Single-Car Benchmark Results
