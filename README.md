@@ -49,6 +49,7 @@ Single-vehicle ROS 2 Humble autonomous racing pipeline for **Track 5 (`Track5_F1
 │   ├── path_smoother_node.py              # Douglas-Peucker + PCHIP + iterative clearance refinement
 │   └── pid_controller_node.py             # Smith-predictor Pure Pursuit + curvature speed profiler
 ├── rosbags/
+│   ├── README.md                               # Detailed topic counts, durations & replay guide
 │   ├── track5_test1_10laps_20261215_015528/    # 22.7 MiB, 283.8 s, 41,240 msgs
 │   └── track5_test2_fastest_lap_20261214_234545/ # 11.7 MiB, 118.7 s, 20,223 msgs
 ├── scripts/
@@ -95,3 +96,13 @@ bash scripts/run_pid_test.sh config/track5_pid_test1.yaml
 # Run Test 2 (Fastest lap + rosbag recording)
 bash scripts/run_pid_test.sh config/track5_pid_test2.yaml
 ```
+
+---
+
+## ROSBags
+Detailed per-topic message counts, sizes, durations, and replay commands are documented in [`rosbags/README.md`](rosbags/README.md):
+
+| ROSBag | Duration | Size | Total Msgs | Key Topics Recorded | Result |
+|---|---:|---:|---:|---|---|
+| [`rosbags/track5_test1_10laps_20261215_015528/`](rosbags/track5_test1_10laps_20261215_015528/) | `283.8 s` | `22.7 MiB` | `41,240` | `/lidar` (`2,136`), `/ips`, `/imu`, `/throttle_command`, `/steering_command`, `/tf` | **10/10 laps**, best **`28.150 s`**, 0 collisions |
+| [`rosbags/track5_test2_fastest_lap_20261214_234545/`](rosbags/track5_test2_fastest_lap_20261214_234545/) | `118.7 s` | `11.7 MiB` | `20,223` | `/lidar` (`1,106`), `/ips`, `/imu`, `/throttle_command`, `/steering_command`, `/tf` | **5/5 laps**, best **`20.900 s`**, 0 collisions |
